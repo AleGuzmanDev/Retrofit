@@ -14,7 +14,7 @@ interface TmdbApiService {
     suspend fun searchMovies(
         @Query("query") query: String,
         @Query("page") page: Int = 1,
-        @Query("language") language: String = "en-US"
+        @Query("language") language: String = "es-CO"
     ): MovieListResponseDto
 
     // Endpoint 2: Discover movies filtered by genre
@@ -23,26 +23,26 @@ interface TmdbApiService {
         @Query("with_genres") genreId: Int,
         @Query("page") page: Int = 1,
         @Query("sort_by") sortBy: String = "popularity.desc",
-        @Query("language") language: String = "en-US"
+        @Query("language") language: String = "es-CO"
     ): MovieListResponseDto
 
     // Endpoint 3: Movie detail (full info)
     @GET("movie/{movie_id}")
     suspend fun getMovieDetail(
         @Path("movie_id") movieId: Int,
-        @Query("language") language: String = "en-US"
+        @Query("language") language: String = "es-CO"
     ): MovieDetailDto
 
     // Endpoint 4: Genre list (for filter dropdown)
     @GET("genre/movie/list")
     suspend fun getGenreList(
-        @Query("language") language: String = "en-US"
+        @Query("language") language: String = "es-CO"
     ): GenreListResponseDto
 
     // Endpoint 5: Popular movies (used for home feed + pagination)
     @GET("movie/popular")
     suspend fun getPopularMovies(
         @Query("page") page: Int = 1,
-        @Query("language") language: String = "en-US"
+        @Query("language") language: String = "es-CO"
     ): MovieListResponseDto
 }
